@@ -1,74 +1,31 @@
 # Soccer Tournament Simulator
 
-Welcome to the Soccer Tournament Simulator project! This C# .NET application is a soccer tournament simulation system that simulates and manages soccer matches, player interactions, teams, and leaderboards. It was created as a code assignment for a job application to showcase my programming skills and understanding of object-oriented design.
+A C# console app that plays out a full soccer tournament: every team meets every other team once, each match is simulated action by action, and a leaderboard and bracket are printed at the end.
 
-## Table of Contents
+I wrote it in 2023 as a code assignment for a job application. The brief was the simulation itself; the goal on my side was to keep it small, testable and easy to extend.
 
-- [Features](#features)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-- [Contributing](#contributing)
-- [License](#license)
+## How it works
 
-## Features
+- **Pairings:** `RoundRobinPairingsGenerator` builds the schedule, so the pairing rule can be swapped behind `IPairingsGenerator`.
+- **Matches:** goalkeepers, defenders, midfielders and forwards act by role. Short and long passes, dribbles and shots are met by tackles, interceptions and saves.
+- **Outcomes:** `InteractionSimulator` resolves every action against the reaction as probabilities, with an injected `Random` so results can be reproduced in tests.
+- **Scores and standings:** match, tournament and leaderboard state live in separate managers that raise events, and the console printers only listen.
+- **Teams:** come from `ITeamDatabase`. `MockTeamDatabase` generates sample teams; a real data source would replace it.
 
-The Soccer Tournament Simulator offers the following features:
+## Run it
 
-- **Tournament Simulation:** You can simulate an entire soccer tournament, including multiple matches and teams.
-- **Match Simulation:** Simulate individual soccer matches, tracking scores, and game events.
-- **Player Types:** Different player types include goalkeepers, defenders, midfielders, and forwards, each with unique capabilities.
-- **Player Actions:** Players can perform actions such as short pass, long pass, dribble, shoot, tackle, intercept, and save.
-- **Teams:** Create and manage soccer teams, assigning players to them.
-- **Leaderboards:** Keep track of tournament statistics and rankings for teams and players.
+Needs the .NET 7 SDK.
 
-## Getting Started
+```bash
+git clone https://github.com/AntreasKouloumis/Soccer-Tournament-Simulator.git
+cd Soccer-Tournament-Simulator/SoccerTournamentSimulator
+dotnet run
+```
 
-### Prerequisites
+## Tests
 
-Before you can run the Soccer Tournament Simulator, ensure you have the following prerequisites:
+MSTest unit tests cover pairings, match and tournament scores, ball possession, interactions, players, teams and leaderboards.
 
-- [.NET SDK](https://dotnet.microsoft.com/download) installed on your system.
-- A code editor like Visual Studio or Visual Studio Code.
-
-### Installation
-
-1. Clone this GitHub repository to your local machine using the following command:
-
-   ```shell
-   $ git clone https://github.com/AntreasKouloumis/Soccer-Tournament-Simulator.git
-   ```
-
-2. Navigate to the project directory:
-
-   ```shell
-   $ cd Soccer-Tournament-Manager
-   ```
-
-3. Build the project using the following command:
-
-   ```shell
-   $ dotnet build
-   ```
-   
-4. Navigate to the project directory:
-
-   ```shell
-   $ cd SoccerTournamentSimulator
-   ```
-
-5. Run the application:
-
-   ```shell
-   $ dotnet run
-   ```
-
-The application should now be running, and you can start simulating soccer tournaments!
-
-## Contributing
-
-We welcome contributions to the Soccer Tournament Manager project. If you have ideas for improvements or find any issues, please feel free to submit a pull request or open an issue on GitHub.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+```bash
+dotnet test
+```
